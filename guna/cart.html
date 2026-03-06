@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart – MediCart Pharmacy</title>
+    <meta name="description" content="Review your selected medicines and checkout securely at MediCart." />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body data-page="cart">
+
+    <!-- =================== NAVBAR =================== -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">💊</span> MediCart
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html" class="active">Cart</a></li>
+            </ul>
+            <button class="nav-cart-btn" onclick="window.location.href='cart.html'">
+                🛒 Cart
+                <span class="cart-badge" id="cart-badge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =================== PAGE HERO =================== -->
+    <section class="page-hero">
+        <h1>🛒 Your Cart</h1>
+        <p>Review your items and proceed to checkout.</p>
+    </section>
+
+    <!-- =================== CART LAYOUT =================== -->
+    <div class="cart-page">
+
+        <!-- LEFT: cart items list -->
+        <div class="cart-items-section">
+            <h2>Cart Items</h2>
+
+            <!-- Empty state – shown when cart is empty -->
+            <div id="empty-cart-msg" class="empty-cart" style="display:none;">
+                <div class="empty-icon">🛒</div>
+                <p>Your cart is empty!</p>
+                <a href="products.html" class="add-to-cart-btn" style="display:inline-block;padding:12px 28px;">
+                    Browse Products
+                </a>
+            </div>
+
+            <!--
+        Cart item cards are injected here by renderCart() in script.js.
+        Each card has: product image, name, qty controls, price, remove button.
+      -->
+            <div id="cart-items-container"></div>
+        </div>
+
+        <!-- RIGHT: order summary + checkout button -->
+        <aside class="order-summary" id="order-summary">
+            <h3>📋 Order Summary</h3>
+
+            <!-- Dynamic totals filled by updateSummary() in script.js -->
+            <div class="summary-row">
+                <span>Items</span>
+                <span id="summary-items">–</span>
+            </div>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summary-subtotal">₹0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery</span>
+                <span id="summary-delivery">₹40.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Discount</span>
+                <span id="summary-discount" style="color:var(--accent);">–</span>
+            </div>
+            <div class="summary-total">
+                <span>Total</span>
+                <span id="summary-total">₹0.00</span>
+            </div>
+
+            <!-- Opens the checkout modal -->
+            <button class="checkout-btn" onclick="openCheckout()">
+                Proceed to Checkout →
+            </button>
+
+            <!-- Discount note -->
+            <p style="margin-top:12px; font-size:.8rem; color:var(--text-light); text-align:center;">
+                🎁 ₹50 discount on orders above ₹500!
+            </p>
+        </aside>
+
+    </div><!-- end .cart-page -->
+
+
+    <!-- =================== CHECKOUT MODAL =================== -->
+    <!--
+    This overlay is shown when the user clicks "Proceed to Checkout".
+    openCheckout() / closeCheckout() toggle the 'open' class.
+    submitOrder() handles form validation and sends data to the Java backend.
+  -->
+    <div class="modal-overlay" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal" style="position:relative;">
+
+            <!-- Close button -->
+            <button class="modal-close" onclick="closeCheckout()" aria-label="Close checkout">✕</button>
+
+            <h2 id="modal-title">🏥 Checkout</h2>
+
+            <!-- Order total reminder inside modal -->
+            <div
+                style="background:var(--primary-light);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:24px;">
+                <div style="display:flex;justify-content:space-between;font-weight:700;">
+                    <span>Order Total:</span>
+                    <span style="color:var(--primary);" id="modal-total">₹0.00</span>
+                </div>
+            </div>
+
+            <!-- Checkout form – submitted via submitOrder() in script.js -->
+            <form id="checkout-form" onsubmit="submitOrder(event)">
+
+                <!-- Customer name -->
+                <div class="form-group">
+                    <label for="order-name">Full Name *</label>
+                    <input type="text" id="order-name" name="name" placeholder="e.g. Ramesh Kumar" required
+                        autocomplete="name" />
+                </div>
+
+                <!-- Delivery address -->
+                <div class="form-group">
+                    <label for="order-address">Delivery Address *</label>
+                    <textarea id="order-address" name="address" placeholder="House No., Street, City, State – PIN Code"
+                        required></textarea>
+                </div>
+
+                <!-- Phone number -->
+                <div class="form-group">
+                    <label for="order-phone">Phone Number *</label>
+                    <input type="tel" id="order-phone" name="phone" placeholder="e.g. 9876543210"
+                        pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number" required
+                        autocomplete="tel" />
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="submit-btn">
+                    ✅ Place Order
+                </button>
+
+                <p style="margin-top:12px; font-size:.78rem; color:var(--text-light); text-align:center;">
+                    By placing an order you agree to our terms and privacy policy.
+                </p>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- =================== FOOTER =================== -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h3>💊 MediCart</h3>
+                <p>Your trusted online pharmacy for quality medicines.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">Cart</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="#">📞 1800-MED-CART</a>
+                <a href="#">📧 support@medicart.in</a>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 MediCart. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

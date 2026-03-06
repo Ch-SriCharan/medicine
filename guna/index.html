@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCart – Your Online Pharmacy</title>
+  <meta name="description" content="MediCart – Buy medicines online. Fast delivery, genuine products, best prices." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<!-- 'data-page' tells script.js which page-specific init to run -->
+<body data-page="home">
+
+  <!-- =================== NAVBAR =================== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <!-- Brand logo -->
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">💊</span> MediCart
+      </a>
+
+      <!-- Page links -->
+      <ul class="nav-links">
+        <li><a href="index.html"    class="active">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+
+      <!-- Cart button with live badge -->
+      <button class="nav-cart-btn" onclick="window.location.href='cart.html'">
+        🛒 Cart
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =================== HERO =================== -->
+  <section class="hero">
+    <h1>Your Trusted Online<br />Pharmacy 💊</h1>
+    <p>
+      Genuine medicines, fast delivery, and the best prices –
+      all delivered right to your doorstep.
+    </p>
+    <div class="hero-btns">
+      <a href="products.html" class="btn-hero-primary">Shop Now</a>
+      <a href="cart.html"     class="btn-hero-secondary">View Cart 🛒</a>
+    </div>
+  </section>
+
+  <!-- =================== CATEGORY PILLS =================== -->
+  <section class="categories">
+    <h2>Browse by Category</h2>
+    <div class="category-pills">
+      <!-- Clicking a pill takes the user to the products page with the right tab -->
+      <a href="products.html#tablets"    class="pill">💊 Tablets</a>
+      <a href="products.html#injections" class="pill">💉 Injections</a>
+      <a href="products.html#syrups"     class="pill">🧴 Syrups</a>
+    </div>
+  </section>
+
+  <!-- =================== FEATURED PRODUCTS =================== -->
+  <div class="section-title">
+    <h2>Featured Products</h2>
+    <a href="products.html" class="see-all">View All →</a>
+  </div>
+
+  <!--
+    This grid is populated dynamically by initHomepage() in script.js.
+    The first 8 products from the PRODUCTS array will be rendered here.
+  -->
+  <div class="products-grid" id="featured-grid"></div>
+
+  <!-- =================== FOOTER =================== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>💊 MediCart</h3>
+        <p>
+          Your trusted online pharmacy delivering quality medicines
+          and health products at your convenience.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#">📞 1800-MED-CART</a>
+        <a href="#">📧 support@medicart.in</a>
+        <a href="#">📍 Hyderabad, India</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 MediCart. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- script.js handles all cart logic and dynamic rendering -->
+  <script src="script.js"></script>
+</body>
+</html>

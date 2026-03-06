@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products – MediCart Pharmacy</title>
+    <meta name="description" content="Browse tablets, injections, and syrups at MediCart Online Pharmacy." />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body data-page="products">
+
+    <!-- =================== NAVBAR =================== -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">💊</span> MediCart
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+            <button class="nav-cart-btn" onclick="window.location.href='cart.html'">
+                🛒 Cart
+                <span class="cart-badge" id="cart-badge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =================== PAGE HERO =================== -->
+    <section class="page-hero">
+        <h1>Our Products 🏥</h1>
+        <p>Browse our curated range of tablets, injections, and syrups.</p>
+    </section>
+
+    <!-- =================== TABS =================== -->
+    <section class="tabs-section">
+
+        <!-- Tab buttons – onclick calls switchTab() from script.js -->
+        <div class="tabs" role="tablist" aria-label="Product categories">
+            <button class="tab-btn active" data-tab="tablets" role="tab" onclick="switchTab('tablets')">
+                💊 Tablets
+            </button>
+            <button class="tab-btn" data-tab="injections" role="tab" onclick="switchTab('injections')">
+                💉 Injections
+            </button>
+            <button class="tab-btn" data-tab="syrups" role="tab" onclick="switchTab('syrups')">
+                🧴 Syrups
+            </button>
+        </div>
+
+        <!--
+      Tab panels – each is a CSS grid that is shown/hidden by switchTab().
+      initProductsPage() in script.js builds the product cards and injects
+      them into the correct panel based on the product's 'category' field.
+    -->
+        <div class="tab-panel active" id="tab-tablets" role="tabpanel"></div>
+        <div class="tab-panel" id="tab-injections" role="tabpanel"></div>
+        <div class="tab-panel" id="tab-syrups" role="tabpanel"></div>
+
+    </section>
+
+    <!-- =================== FOOTER =================== -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h3>💊 MediCart</h3>
+                <p>Your trusted online pharmacy for quality medicines.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">Cart</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="#">📞 1800-MED-CART</a>
+                <a href="#">📧 support@medicart.in</a>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 MediCart. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        /*
+         * If the URL has a hash (e.g. #injections), open that tab automatically.
+         * This allows the category pills on the homepage to deep-link here.
+         */
+        window.addEventListener('load', function () {
+            const hash = window.location.hash.replace('#', '');  // e.g. "injections"
+            if (hash && ['tablets', 'injections', 'syrups'].includes(hash)) {
+                switchTab(hash);
+            }
+        });
+    </script>
+</body>
+
+</html>
